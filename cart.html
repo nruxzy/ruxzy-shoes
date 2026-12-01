@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruxzy Shoes — Your Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Jersey+25&family=Playfair:wght@300;400&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/doc/cart.css" />
+</head>
+<body>
+  <div class="app-shell is-subpage">
+    <svg class="bg-yellow-line" viewBox="0 0 1512 982" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polyline class="yellow-stroke" points="-10,785 280,590 420,300 720,192 960,14 1200,196 1522,305" stroke="#cbe41b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </svg>
+
+    <header class="navbar">
+      <a href="index.html" class="brand-logo" aria-label="Ruxzy Shoes Home">
+        <svg class="brand-swoosh" viewBox="0 0 180 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M174 126C115 130 108 131 108 131L48 85L114 6C117 2 113 1 108 4C48 36 6 70 6 116C6 168 58 199 175 198" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-main">Ruxzy</span>
+          <span class="brand-sub">Shoes</span>
+        </div>
+      </a>
+
+      <nav class="nav-center" aria-label="Main Menu">
+        <a href="index.html" class="nav-link">Shoes</a>
+        <a href="wishlist.html" class="nav-link">Wishlist <span class="badge" id="wishlist-count">0</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-pill-mini active" aria-label="Cart Page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+            <path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 .97-.76L21 6H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="view-cart">
+      <div class="page-container">
+        <div class="page-top-bar">
+          <div class="page-heading-group">
+            <h1 class="page-title">Your Cart</h1>
+            <span class="page-tag">Shoes</span>
+          </div>
+          <a href="index.html" class="back-showcase-btn">← back to Shoes</a>
+        </div>
+
+        <div class="cart-grid" id="cart-grid">
+          <div class="cart-items-list" id="cart-items-list"></div>
+
+          <aside class="cart-summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal (<span id="summary-qty">0</span> items)</span>
+                <span class="summary-val" id="summary-subtotal">$0</span>
+              </div>
+              <div class="summary-row">
+                <span>Express Shipping</span>
+                <span class="summary-val">Free</span>
+              </div>
+              <div class="summary-row">
+                <span>Packaging</span>
+                <span class="summary-val">Ruxzy Box</span>
+              </div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row">
+              <span>Total</span>
+              <span class="summary-total-price" id="summary-total">$0</span>
+            </div>
+            <button type="button" class="checkout-cta-btn" id="checkout-btn">
+              <span>proceed to shipping</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </aside>
+        </div>
+
+        <div class="empty-state-box" id="cart-empty-state" hidden>
+          <p class="empty-title">Your Cart is Empty</p>
+          <p class="empty-desc">explore our curated selection and pick your next pair.</p>
+          <a href="index.html" class="empty-cta-link">explore Shoes</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/LocalStorage/cart.js"></script>
+</body>
+</html>

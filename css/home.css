@@ -1,0 +1,764 @@
+.hero-stage {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  animation: viewFadeIn 0.45s var(--ease-3d);
+}
+
+.hero-stage:active {
+  cursor: grabbing;
+}
+
+.hero-stage.is-detail-mode {
+  cursor: default;
+}
+
+/* ================= TEKS VERTIKAL KIRI (JERSEY 25 • OPACITY 60%) ================= */
+.side-keywords {
+  position: absolute;
+  left: 48px;
+  top: 50%;
+  transform: translate3d(0, -54%, 0);
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-jersey);
+  font-size: clamp(2.8rem, 6.2vh, 4.35rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: #e22335;
+  opacity: 0.6;
+  transition:
+    color 0.5s var(--ease-3d),
+    opacity 0.4s var(--ease-3d),
+    transform 0.5s var(--ease-3d);
+}
+
+.side-keywords.is-updating {
+  opacity: 0;
+  transform: translate3d(0, calc(-54% + 10px), 0);
+}
+
+.hero-stage.is-detail-mode .side-keywords {
+  opacity: 0;
+  transform: translate3d(-36px, -54%, 0);
+}
+
+/* ================= AURA WARNA RADIAL ================= */
+.color-aura {
+  position: absolute;
+  width: clamp(320px, 46vh, 450px);
+  height: clamp(320px, 46vh, 450px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 28, 37, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 4;
+  transform: translate3d(0, 0, 0) scale(0.95);
+  transition:
+    background 0.65s var(--ease-3d),
+    transform 0.7s var(--ease-3d),
+    opacity 0.5s ease;
+}
+
+.hero-stage.is-detail-mode .color-aura {
+  transform: translate3d(-240px, -12px, 0) scale(1.05);
+}
+
+.color-aura.is-pulsing {
+  animation: auraPulse 0.65s var(--ease-3d);
+}
+
+@keyframes auraPulse {
+  0% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.88;
+  }
+}
+
+/* ================= CAROUSEL 3D ================= */
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.shoe-slide {
+  position: absolute;
+  width: 560px;
+  height: 100%;
+  max-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.7s var(--ease-3d),
+    filter 0.65s var(--ease-3d),
+    opacity 0.55s var(--ease-3d);
+  will-change: transform, filter, opacity;
+}
+
+.shoe-visual-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.65s var(--ease-3d), filter 0.55s var(--ease-3d);
+}
+
+.shoe-slide.is-color-switching .shoe-visual-wrap {
+  animation: colorSpringBounce 0.58s var(--ease-3d);
+}
+
+@keyframes colorSpringBounce {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.07) translateY(-14px) rotate(-2.5deg);
+  }
+  70% {
+    transform: scale(0.985) translateY(2px) rotate(0.8deg);
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+.shoe-slide.is-active {
+  transform: translate3d(0, -10px, 0) scale(1);
+  filter: blur(0px);
+  opacity: 1;
+  z-index: 15;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.shoe-slide.is-active:hover {
+  transform: translate3d(0, -14px, 0) scale(1.03);
+}
+
+.shoe-slide.is-prev {
+  transform: translate3d(-410px, -14px, 0) scale(0.48);
+  filter: blur(3px);
+  opacity: 0.85;
+  z-index: 8;
+  cursor: pointer;
+}
+
+.shoe-slide.is-next {
+  transform: translate3d(410px, -14px, 0) scale(0.48);
+  filter: blur(3px);
+  opacity: 0.85;
+  z-index: 8;
+  cursor: pointer;
+}
+
+.shoe-slide.is-prev:hover,
+.shoe-slide.is-next:hover {
+  filter: blur(1px);
+  opacity: 1;
+}
+
+.shoe-slide.is-hidden-left {
+  transform: translate3d(-780px, -20px, 0) scale(0.32);
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shoe-slide.is-hidden-right {
+  transform: translate3d(780px, -20px, 0) scale(0.32);
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================= ANIMASI 2: DETAIL MODE POSITIONS ================= */
+.hero-stage.is-detail-mode .shoe-slide.is-active {
+  transform: translate3d(-245px, -18px, 0) scale(1.04);
+  cursor: default;
+}
+
+.hero-stage.is-detail-mode .shoe-slide.is-active:hover {
+  transform: translate3d(-245px, -18px, 0) scale(1.04);
+}
+
+.hero-stage.is-detail-mode .shoe-slide.is-prev {
+  transform: translate3d(-860px, -14px, 0) scale(0.35);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-stage.is-detail-mode .shoe-slide.is-next {
+  transform: translate3d(860px, -14px, 0) scale(0.35);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================= LAYOUT SEPATU & ANGLE MORPHING ================= */
+.mirror-pair {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mirror-pair img,
+.mirror-pair svg {
+  width: clamp(235px, 40vh, 315px);
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.65s var(--ease-3d);
+}
+
+.mirror-pair.puma-layout .shoe-left {
+  transform: translateX(44px) rotate(-5deg);
+  z-index: 2;
+}
+.mirror-pair.puma-layout .shoe-right {
+  transform: translateX(-44px) scaleX(-1) rotate(-5deg);
+  z-index: 1;
+}
+
+.mirror-pair.samba-layout .shoe-left {
+  transform: translateX(54px) rotate(-3deg);
+  z-index: 2;
+}
+.mirror-pair.samba-layout .shoe-right {
+  transform: translateX(-54px) scaleX(-1) rotate(-3deg);
+  z-index: 1;
+}
+
+.single-pair {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.single-pair img,
+.single-pair svg {
+  width: clamp(350px, 56vh, 470px);
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.65s var(--ease-3d);
+}
+
+/* Angle 1: Front Toe View */
+.shoe-slide.angle-1 .mirror-pair .shoe-left {
+  transform: translateX(18px) translateY(14px) rotate(-26deg) scale(0.95);
+}
+.shoe-slide.angle-1 .mirror-pair .shoe-right {
+  transform: translateX(-18px) translateY(14px) scaleX(-1) rotate(-26deg) scale(0.95);
+}
+.shoe-slide.angle-1 .single-pair img,
+.shoe-slide.angle-1 .single-pair svg {
+  transform: rotate(-16deg) scale(1.06);
+}
+
+/* Angle 2: Heel / Rear Profile View */
+.shoe-slide.angle-2 .mirror-pair .shoe-left {
+  transform: translateX(26px) translateY(-6px) scaleX(-1) rotate(14deg) scale(0.94);
+}
+.shoe-slide.angle-2 .mirror-pair .shoe-right {
+  transform: translateX(-26px) translateY(-6px) rotate(14deg) scale(0.94);
+}
+.shoe-slide.angle-2 .single-pair img,
+.shoe-slide.angle-2 .single-pair svg {
+  transform: scaleX(-1) rotate(-8deg) scale(1.02);
+}
+
+.floor-shadow {
+  position: absolute;
+  bottom: 8px;
+  width: clamp(290px, 40vw, 400px);
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+  z-index: 5;
+  transition: transform 0.7s var(--ease-3d), opacity 0.65s var(--ease-3d);
+}
+
+.hero-stage.is-detail-mode .floor-shadow {
+  transform: translate3d(-245px, -38px, 0) scaleX(0.92);
+}
+
+/* ================= ANGLE SWITCHER PILL ================= */
+.angle-switcher {
+  position: absolute;
+  bottom: 14px;
+  left: calc(50% - 245px);
+  transform: translateX(-50%) translateY(20px);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(246, 246, 246, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #e6e6e6;
+  border-radius: 999px;
+  padding: 5px 12px 5px 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-3d), transform 0.55s var(--ease-3d);
+}
+
+.hero-stage.is-detail-mode .angle-switcher {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.angle-pill {
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.angle-pill:hover {
+  color: var(--text-primary);
+}
+
+.angle-pill.active {
+  background: var(--lime-cta);
+  color: var(--text-primary);
+}
+
+.scroll-hint {
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* ================= PANEL DETAIL PRODUK (KANAN) ================= */
+.detail-panel {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  width: min(430px, 42vw);
+  transform: translate3d(50px, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid #eeeeee;
+  border-radius: 30px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.65s var(--ease-3d),
+    opacity 0.5s var(--ease-3d);
+}
+
+.hero-stage.is-detail-mode .detail-panel {
+  transform: translate3d(0, -50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.detail-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.close-detail-btn {
+  background: none;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-detail-btn:hover {
+  border-color: var(--text-primary);
+  background: #f8f8f8;
+}
+
+.detail-price {
+  font-family: var(--font-jersey);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.detail-section {
+  margin-bottom: 16px;
+}
+
+.detail-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.detail-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.detail-color-name,
+.detail-size-guide {
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.swatch-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.swatch-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #d4d4d4;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-3d), box-shadow 0.25s ease;
+}
+
+.swatch-btn:hover {
+  transform: scale(1.14);
+}
+
+.swatch-btn.active {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px #111111;
+}
+
+.size-pill-list {
+  display: flex;
+  gap: 8px;
+}
+
+.size-pill {
+  flex: 1;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid #e4e4e4;
+  background: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.size-pill:hover {
+  border-color: #111111;
+}
+
+.size-pill.active {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 16px;
+}
+
+.detail-cart-btn {
+  flex: 1;
+  justify-content: center;
+  padding: 12px 24px;
+  font-size: 1.45rem;
+}
+
+.detail-desc {
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #333333;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.detail-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.detail-meta-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.detail-meta-item span:first-child {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.detail-meta-item span:last-child {
+  color: var(--text-muted);
+}
+
+/* ================= BOTTOM BAR ================= */
+.bottom-bar {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  padding: 0 48px;
+}
+
+.product-meta {
+  padding-bottom: 20px;
+  padding-left: 44px;
+  transition: opacity 0.3s ease, transform 0.45s var(--ease-3d);
+}
+
+.product-meta.is-updating {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-title {
+  font-family: var(--font-jersey);
+  font-size: clamp(2.1rem, 3.8vh, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.product-category {
+  font-family: var(--font-jaini);
+  font-size: clamp(1.45rem, 2.6vh, 1.85rem);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.product-subtitle {
+  margin-top: 6px;
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.2vh, 1.5rem);
+  color: #222222;
+  letter-spacing: 0.01em;
+}
+
+.brand-dock {
+  background-color: var(--dock-bg);
+  border-radius: 30px 30px 0 0;
+  padding: 15px 34px 13px;
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.5s var(--ease-3d), opacity 0.35s ease;
+}
+
+.cta-area {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-bottom: 20px;
+  transition: transform 0.5s var(--ease-3d), opacity 0.35s ease;
+}
+
+.app-shell.is-detail-open .brand-dock,
+.app-shell.is-detail-open .cta-area {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-item {
+  background: none;
+  border: none;
+  width: 58px;
+  height: 38px;
+  color: var(--text-primary);
+  cursor: pointer;
+  opacity: 0.32;
+  transform: scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-3d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-item svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dock-item:hover {
+  opacity: 0.7;
+}
+
+.dock-item.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.wishlist-heart-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #e2e2e2;
+  background: #ffffff;
+  font-size: 1.25rem;
+  color: #999999;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.wishlist-heart-btn:hover {
+  border-color: #fecdd3;
+  color: #e11d48;
+}
+
+.wishlist-heart-btn.saved {
+  color: #e11d48;
+  border-color: #fecdd3;
+  background: #fff1f2;
+}
+
+.add-to-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--lime-cta);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 999px;
+  padding: 13px 30px;
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2.4vh, 1.7rem);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-3d), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: var(--lime-cta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(203, 228, 27, 0.45);
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 960px) {
+  .side-keywords {
+    left: 22px;
+    font-size: clamp(2rem, 4.5vh, 2.8rem);
+    opacity: 0.4;
+  }
+  .bottom-bar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    padding: 0 20px;
+  }
+  .product-meta {
+    padding: 0;
+    text-align: center;
+  }
+  .title-row {
+    justify-content: center;
+  }
+  .cta-area {
+    padding-bottom: 8px;
+  }
+  .brand-dock {
+    order: 3;
+  }
+  .shoe-slide.is-prev {
+    transform: translate3d(-230px, -10px, 0) scale(0.42);
+  }
+  .shoe-slide.is-next {
+    transform: translate3d(230px, -10px, 0) scale(0.42);
+  }
+  .hero-stage.is-detail-mode .shoe-slide.is-active {
+    transform: translate3d(0, -145px, 0) scale(0.65);
+  }
+  .angle-switcher {
+    left: 50%;
+    bottom: auto;
+    top: 42%;
+  }
+  .detail-panel {
+    right: 50%;
+    top: auto;
+    bottom: 12px;
+    width: calc(100vw - 32px);
+    transform: translate3d(50%, 30px, 0);
+    padding: 18px 20px;
+  }
+  .hero-stage.is-detail-mode .detail-panel {
+    transform: translate3d(50%, 0, 0);
+  }
+}

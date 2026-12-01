@@ -1,0 +1,386 @@
+:root {
+  --bg-color: #ffffff;
+  --text-primary: #111111;
+  --text-muted: #8c8c8c;
+  --dock-bg: #e6e6e6;
+  --card-bg: #f6f6f6;
+  --lime-cta: #cbe41b;
+  --lime-cta-hover: #bed714;
+  --font-jersey: "Jersey 25", sans-serif;
+  --font-jaini: "Jaini", cursive, sans-serif;
+  --font-playfair: "Playfair", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-3d: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ================= GARIS MIRING KUNING (BACKGROUND) ================= */
+.bg-yellow-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(5.5px);
+  opacity: 0.92;
+}
+
+.app-shell.is-subpage .bg-yellow-line {
+  opacity: 0.35;
+}
+
+.yellow-stroke {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  animation: drawYellowLine 1.15s var(--ease-3d) forwards;
+}
+
+@keyframes drawYellowLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ================= HEADER / NAVBAR ================= */
+.navbar {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 42px 0 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transform: translateY(-28px) scale(0.48);
+  transform-origin: left center;
+}
+
+.brand-swoosh {
+  width: clamp(78px, 11vh, 104px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  margin-left: -20px;
+  margin-top: -8px;
+  line-height: 0.95;
+}
+
+/* "Ruxzy" -> Jersey 25 */
+.brand-main {
+  font-family: var(--font-jersey);
+  font-size: clamp(2rem, 3.6vh, 2.65rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+/* "Shoes" -> Jaini */
+.brand-sub {
+  font-family: var(--font-jaini);
+  font-size: clamp(1.95rem, 3.5vh, 2.55rem);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 34px;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  padding-top: 8px;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-family: var(--font-jersey);
+  font-size: clamp(1.55rem, 2.8vh, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  opacity: 0.55;
+  transition: opacity 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  opacity: 1;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--lime-cta);
+}
+
+.badge {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #f0f0f0;
+  color: var(--text-primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.cart-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #e0e0e0;
+  background: #ffffff;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: all 0.25s ease;
+}
+
+.cart-pill-mini:hover,
+.cart-pill-mini.active {
+  background: var(--lime-cta);
+  border-color: var(--lime-cta);
+}
+
+/* ================= SLIM FIXED NAVBAR + BLUR ON SCROLL (SUB-HALAMAN) ================= */
+.app-shell.is-subpage {
+  padding-top: 68px;
+}
+
+.app-shell.is-subpage .navbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 62px;
+  min-height: 62px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  z-index: 100;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.28s ease, backdrop-filter 0.28s ease, -webkit-backdrop-filter 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.app-shell.is-subpage .navbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(17, 17, 17, 0.07);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.app-shell.is-subpage .navbar .brand-logo {
+  transform: scale(0.48);
+  transform-origin: left center;
+}
+
+.app-shell.is-subpage .nav-center,
+.app-shell.is-subpage .nav-actions {
+  padding-top: 0;
+}
+
+.scroll-hint {
+  display: none !important;
+}
+
+/* ================= KOMPONEN BERSAMA SUB-HALAMAN ================= */
+.page-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.page-top-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid #eeeeee;
+  margin-bottom: 26px;
+}
+
+.page-heading-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.page-title {
+  font-family: var(--font-jersey);
+  font-size: clamp(2.2rem, 4vh, 2.9rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.page-tag {
+  font-family: var(--font-jaini);
+  font-size: clamp(1.5rem, 2.6vh, 1.9rem);
+  color: var(--text-muted);
+}
+
+.back-showcase-btn {
+  text-decoration: none;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  transition: all 0.25s ease;
+}
+
+.back-showcase-btn:hover {
+  border-color: var(--text-primary);
+  background: #fafafa;
+}
+
+.size-select {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #e0e0e0;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.empty-state-box {
+  text-align: center;
+  padding: 64px 20px;
+}
+
+.empty-state-box[hidden] {
+  display: none;
+}
+
+.empty-title {
+  font-family: var(--font-jersey);
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.empty-desc {
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 1.35rem;
+  color: #444444;
+  margin-bottom: 26px;
+}
+
+.empty-cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: var(--lime-cta);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-family: var(--font-playfair);
+  font-weight: 300;
+  font-size: 1.55rem;
+  line-height: 1;
+  transition: transform 0.25s var(--ease-3d), background-color 0.2s ease;
+}
+
+.empty-cta-link:hover {
+  background-color: var(--lime-cta-hover);
+  transform: translateY(-2px);
+}
+
+/* ================= TOAST NOTIFICATION ================= */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: #111111;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: all 0.35s var(--ease-3d);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

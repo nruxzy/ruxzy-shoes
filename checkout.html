@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruxzy Shoes — Shipping & Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Jersey+25&family=Playfair:wght@300;400&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/doc/checkout.css" />
+</head>
+<body>
+  <div class="app-shell is-subpage">
+    <svg class="bg-yellow-line" viewBox="0 0 1512 982" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polyline class="yellow-stroke" points="-10,785 280,590 420,300 720,192 960,14 1200,196 1522,305" stroke="#cbe41b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </svg>
+
+    <header class="navbar">
+      <a href="index.html" class="brand-logo" aria-label="Ruxzy Shoes Home">
+        <svg class="brand-swoosh" viewBox="0 0 180 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M174 126C115 130 108 131 108 131L48 85L114 6C117 2 113 1 108 4C48 36 6 70 6 116C6 168 58 199 175 198" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-main">Ruxzy</span>
+          <span class="brand-sub">Shoes</span>
+        </div>
+      </a>
+
+      <nav class="nav-center" aria-label="Main Menu">
+        <a href="index.html" class="nav-link">Shoes</a>
+        <a href="wishlist.html" class="nav-link">Wishlist <span class="badge" id="wishlist-count">0</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-pill-mini" aria-label="Open Cart Page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+            <path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 .97-.76L21 6H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="view-checkout">
+      <div class="page-container">
+        <div class="page-top-bar">
+          <div class="page-heading-group">
+            <h1 class="page-title">Checkout</h1>
+            <span class="page-tag">Shoes</span>
+          </div>
+          <a href="cart.html" class="back-showcase-btn">← back to Cart</a>
+        </div>
+
+        <div class="stepper-bar" id="stepper-bar">
+          <div class="stepper-item active" id="step-pill-1">
+            <span class="stepper-num">1</span>
+            <span>Shipping Address</span>
+          </div>
+          <div class="stepper-line"></div>
+          <div class="stepper-item" id="step-pill-2">
+            <span class="stepper-num">2</span>
+            <span>Payment Method</span>
+          </div>
+        </div>
+
+        <div class="checkout-grid" id="checkout-grid">
+          <!-- LEFT: ORDER SUMMARY -->
+          <aside class="checkout-summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+            <div class="checkout-mini-items" id="checkout-items-list"></div>
+            <div class="summary-divider"></div>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal (<span id="checkout-qty">0</span> items)</span>
+                <span class="summary-val" id="checkout-subtotal">$0</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span class="summary-val">Free</span>
+              </div>
+              <div class="summary-row">
+                <span>Destination</span>
+                <span class="summary-val" id="summary-address-preview">Not filled yet</span>
+              </div>
+              <div class="summary-row">
+                <span>Payment</span>
+                <span class="summary-val" id="summary-pay-method">E-Wallet (GoPay)</span>
+              </div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row">
+              <span>Total Amount</span>
+              <span class="summary-total-price" id="checkout-total">$0</span>
+            </div>
+          </aside>
+
+          <!-- RIGHT: SHIPPING ADDRESS & PAYMENT -->
+          <div class="checkout-forms">
+            <!-- STEP 1: SHIPPING ADDRESS -->
+            <section class="checkout-card" id="step-address-card" aria-labelledby="heading-address">
+              <div class="card-step-header">
+                <span class="step-badge">01</span>
+                <div>
+                  <h2 class="card-step-title" id="heading-address">Shipping Address</h2>
+                  <p class="card-step-sub">complete your delivery destination before selecting a payment method.</p>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ship-name">Recipient Name *</label>
+                  <input type="text" id="ship-name" placeholder="Full name of recipient" autocomplete="name" />
+                </div>
+                <div class="form-group">
+                  <label for="ship-phone">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="ship-phone" placeholder="+62 812 3456 7890" autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ship-city">City &amp; District *</label>
+                  <input type="text" id="ship-city" placeholder="e.g. West Jakarta, Cengkareng" autocomplete="address-level2" />
+                </div>
+                <div class="form-group">
+                  <label for="ship-postal">Postal Code *</label>
+                  <input type="text" id="ship-postal" placeholder="11750" maxlength="6" autocomplete="postal-code" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-address">Full Address (Street, House No., Landmark) *</label>
+                <textarea id="ship-address" rows="3" placeholder="Street name, house/building number, or nearby landmark..." autocomplete="street-address"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Select Shipping Courier (Free Shipping)</label>
+                <div class="courier-pill-row" id="courier-list">
+                  <button type="button" class="courier-pill active" data-courier="JNE Express (1–2 Days)">JNE Express</button>
+                  <button type="button" class="courier-pill" data-courier="J&T Express (1–2 Days)">J&amp;T Express</button>
+                  <button type="button" class="courier-pill" data-courier="SiCepat BEST (1–2 Days)">SiCepat BEST</button>
+                </div>
+              </div>
+
+              <div class="step-footer-actions">
+                <button type="button" class="checkout-cta-btn" id="to-payment-btn">
+                  <span>proceed to payment</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 2: PAYMENT METHOD -->
+            <section class="checkout-card" id="step-payment-card" hidden aria-labelledby="heading-payment">
+              <div class="saved-address-banner">
+                <div>
+                  <span class="banner-tag">Shipping To</span>
+                  <strong class="banner-name" id="banner-recipient">-</strong>
+                  <p class="banner-addr" id="banner-address">-</p>
+                </div>
+                <button type="button" class="edit-mini-btn" id="edit-address-btn">edit address</button>
+              </div>
+
+              <div class="card-step-header">
+                <span class="step-badge">02</span>
+                <div>
+                  <h2 class="card-step-title" id="heading-payment">Select Payment Method</h2>
+                  <p class="card-step-sub">choose one of the payment options: E-Wallet, QRIS, or Bank.</p>
+                </div>
+              </div>
+
+              <div class="payment-category-list" id="payment-category-list" role="radiogroup" aria-label="Payment Method">
+                <button type="button" class="pay-option-card active" data-method="ewallet" role="radio" aria-checked="true">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <div class="pay-option-text">
+                    <strong>E-Wallet</strong>
+                    <span>GoPay, DANA</span>
+                  </div>
+                </button>
+
+                <button type="button" class="pay-option-card" data-method="qris" role="radio" aria-checked="false">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <div class="pay-option-text">
+                    <strong>QRIS</strong>
+                    <span>Instant Scan</span>
+                  </div>
+                </button>
+
+                <button type="button" class="pay-option-card" data-method="bank" role="radio" aria-checked="false">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <div class="pay-option-text">
+                    <strong>Bank</strong>
+                    <span>BNI, BCA, BRI</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- OPTION 1: E-WALLET (GOPAY & DANA) -->
+              <div class="payment-panel" id="panel-ewallet">
+                <p class="panel-hint">Select the E-Wallet you want to use:</p>
+                <div class="provider-grid grid-2" id="ewallet-provider-list" role="radiogroup" aria-label="Select E-Wallet">
+                  <button type="button" class="provider-card active" data-wallet="GoPay" role="radio" aria-checked="true">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <div class="provider-meta">
+                      <span class="provider-code">GoPay</span>
+                      <span class="provider-label">Instant Payment</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="provider-card" data-wallet="DANA" role="radio" aria-checked="false">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <div class="provider-meta">
+                      <span class="provider-code">DANA</span>
+                      <span class="provider-label">Instant Payment</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="form-group" style="margin-top: 16px; margin-bottom: 0;">
+                  <label for="ewallet-phone"><span id="selected-wallet-label">GoPay</span> Account Phone Number *</label>
+                  <input type="tel" id="ewallet-phone" placeholder="+62 812 3456 7890" />
+                </div>
+              </div>
+
+              <!-- OPTION 2: QRIS -->
+              <div class="payment-panel" id="panel-qris" hidden>
+                <div class="qris-box">
+                  <div class="qris-qr-wrap" aria-label="Ruxzy Shoes QRIS Code">
+                    <svg viewBox="0 0 120 120" width="136" height="136" fill="#111111" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="120" height="120" fill="#ffffff" />
+                      <path d="M10 10h30v30H10V10zm6 6v18h18V16H16zm6 6h6v6h-6v-6z" />
+                      <path d="M80 10h30v30H80V10zm6 6v18h18V16H86zm6 6h6v6h-6v-6z" />
+                      <path d="M10 80h30v30H10V80zm6 6v18h18V86H16zm6 6h6v6h-6v-6z" />
+                      <rect x="48" y="10" width="6" height="6" />
+                      <rect x="60" y="10" width="12" height="6" />
+                      <rect x="48" y="22" width="12" height="6" />
+                      <rect x="66" y="28" width="6" height="12" />
+                      <rect x="10" y="48" width="12" height="6" />
+                      <rect x="28" y="48" width="6" height="18" />
+                      <rect x="42" y="46" width="14" height="14" />
+                      <rect x="62" y="48" width="6" height="12" />
+                      <rect x="74" y="46" width="18" height="6" />
+                      <rect x="98" y="48" width="12" height="12" />
+                      <rect x="10" y="66" width="12" height="6" />
+                      <rect x="48" y="66" width="12" height="6" />
+                      <rect x="68" y="66" width="12" height="12" />
+                      <rect x="86" y="66" width="6" height="18" />
+                      <rect x="98" y="66" width="12" height="6" />
+                      <rect x="48" y="80" width="6" height="18" />
+                      <rect x="60" y="86" width="18" height="6" />
+                      <rect x="84" y="92" width="12" height="18" />
+                      <rect x="102" y="80" width="8" height="12" />
+                      <rect x="60" y="100" width="18" height="10" />
+                    </svg>
+                  </div>
+                  <div class="qris-info">
+                    <span class="qris-badge">QRIS • NMID ID10269988120</span>
+                    <h3 class="qris-merchant">RUXZY SHOES OFFICIAL</h3>
+                    <p class="qris-desc">Scan the QR code on the left using GoPay, DANA, or BNI, BCA, and BRI Mobile Banking apps.</p>
+                    <p class="qris-nominal">Total Amount: <strong id="qris-total-display">$0</strong></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OPTION 3: BANK (BNI, BCA, BRI) -->
+              <div class="payment-panel" id="panel-bank" hidden>
+                <p class="panel-hint">Select destination Virtual Account bank:</p>
+                <div class="provider-grid grid-3" id="bank-provider-list" role="radiogroup" aria-label="Select Bank">
+                  <button type="button" class="provider-card active" data-bank="BNI Virtual Account" data-va="988192837465102" role="radio" aria-checked="true">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <div class="provider-meta">
+                      <span class="provider-code">BNI</span>
+                      <span class="provider-label">Virtual Account</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="provider-card" data-bank="BCA Virtual Account" data-va="880192837465102" role="radio" aria-checked="false">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <div class="provider-meta">
+                      <span class="provider-code">BCA</span>
+                      <span class="provider-label">Virtual Account</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="provider-card" data-bank="BRI BRIVA" data-va="262152837465102" role="radio" aria-checked="false">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <div class="provider-meta">
+                      <span class="provider-code">BRI</span>
+                      <span class="provider-label">BRIVA</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="va-preview-box">
+                  <div>
+                    <span class="va-bank-label" id="selected-bank-label">BNI Virtual Account</span>
+                    <strong class="va-number" id="selected-va-number">988192837465102</strong>
+                  </div>
+                  <button type="button" class="copy-pill-btn" id="copy-va-btn">copy VA</button>
+                </div>
+              </div>
+
+              <div class="step-footer-row">
+                <button type="button" class="secondary-pill-btn" id="back-to-address-btn">← back</button>
+                <button type="button" class="checkout-cta-btn" id="place-order-btn">
+                  <span>pay &amp; place order</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="empty-state-box" id="checkout-empty-state" hidden>
+          <p class="empty-title">Your Cart is Empty</p>
+          <p class="empty-desc">select a pair of shoes first before proceeding to checkout.</p>
+          <a href="index.html" class="empty-cta-link">explore Shoes</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/LocalStorage/checkout.js"></script>
+</body>
+</html>
